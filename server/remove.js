@@ -1,0 +1,1 @@
+// remove.js - Route handler for removing products

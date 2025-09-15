@@ -1,0 +1,1 @@
+// update.js - Route handler for updating products

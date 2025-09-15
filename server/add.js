@@ -1,0 +1,1 @@
+// add.js - Route handler for adding products

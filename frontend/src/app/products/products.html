@@ -1,0 +1,51 @@
+<div class="products-container">
+  <div class="page-header">
+    <h1>Product Management</h1>
+  </div>
+
+  <div class="actions-bar">
+    <a routerLink="/add-product" class="btn">Add New Product</a>
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    <p>Loading products...</p>
+  </div>
+
+  <div *ngIf="!loading && !error">
+    <table class="products-table" *ngIf="products.length > 0; else noProducts">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Stock</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td>{{ product.description }}</td>
+          <td class="price">${{ product.price | number:'1.2-2' }}</td>
+          <td class="units">{{ product.units }}</td>
+          <td class="product-actions">
+            <a [routerLink]="['/update-product', product._id]" class="btn btn-success">Edit</a>
+            <button (click)="deleteProduct(product)" class="btn btn-danger">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #noProducts>
+      <div class="error" style="background-color: #d1ecf1; border: 1px solid #bee5eb; color: #0c5460;">
+        <p>No products found. <a routerLink="/add-product" class="btn">Add your first product!</a></p>
+      </div>
+    </ng-template>
+  </div>
+</div>

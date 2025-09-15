@@ -1,0 +1,1 @@
+// create.js - Route to add new products (POST /products)
